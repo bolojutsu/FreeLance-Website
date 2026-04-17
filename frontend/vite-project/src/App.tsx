@@ -8,6 +8,7 @@ import Skills from "./components/Skills";
 import Process from "./components/Process";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
+import ChatWidget from "./components/ChatWidget";
 
 const App = () => {
   useScrollReveal();
@@ -21,6 +22,7 @@ const App = () => {
 
       {/* Page */}
       <Nav />
+      <ChatWidget/>
       <main>
         <Hero />
         <Services />

@@ -42,7 +42,18 @@ const projects: Project[] = [
     description:
       "Bank Management System using dynamic arrays and Hospital Management System using a custom linked list — both modeled with advanced OOP: inheritance, polymorphism, and custom data structures.",
     tech: ["Java", "OOP", "Data Structures", "Linked Lists"],
+    href: "https://github.com/bolojutsu/Hospital-Management-System"
   },
+  {
+    period: "Fall 2025",
+    category: "Web-Design",
+    name: "Space Tourisum Website",
+    description: "",
+    tech: ["Vite/React", "Vercel", "CSS"],
+    href: "https://space-tourism-website-chi-nine.vercel.app/"
+  },
+
+
 ];
 
 const Projects = () => {
