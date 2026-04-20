@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { submitContact } from "../contact";
 
 interface ContactLink {
   icon: string;
@@ -29,8 +30,45 @@ const contactLinks: ContactLink[] = [
   },
 ];
 
+const PROJECT_TYPES = [
+  "AI-Powered Application",
+  "Full-Stack Web App",
+  "Backend / Systems Work",
+  "Dashboard / Data Visualization",
+  "API Development",
+  "Other / Consulting",
+] as const;
+
 const Contact = () => {
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [projectType, setProjectType] = useState<string>(PROJECT_TYPES[0]);
+  const [message, setMessage] = useState("");
+  const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const locked = submitted || submitting;
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (submitted) return;
+    setError(null);
+    setSubmitting(true);
+    try {
+      await submitContact({
+        name: name.trim(),
+        email: email.trim(),
+        projectType,
+        message: message.trim(),
+      });
+      setSubmitted(true);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Something went wrong.");
+    } finally {
+      setSubmitting(false);
+    }
+  };
 
   return (
     <section id="contact">
@@ -64,38 +102,81 @@ const Contact = () => {
           </div>
 
           {/* Right: form */}
-          <div className="contact-form-box reveal">
+          <form className="contact-form-box reveal" onSubmit={handleSubmit} noValidate>
+            {error ? (
+              <p className="form-error" role="alert">
+                {error}
+              </p>
+            ) : null}
             <div className="form-row">
-              <label>Your Name</label>
-              <input type="text" placeholder="Jane Smith" />
+              <label htmlFor="contact-name">Your Name</label>
+              <input
+                id="contact-name"
+                type="text"
+                name="name"
+                placeholder="Jane Smith"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                required
+                disabled={locked}
+                autoComplete="name"
+              />
             </div>
             <div className="form-row">
-              <label>Email Address</label>
-              <input type="email" placeholder="jane@company.com" />
+              <label htmlFor="contact-email">Email Address</label>
+              <input
+                id="contact-email"
+                type="email"
+                name="email"
+                placeholder="jane@company.com"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                required
+                disabled={locked}
+                autoComplete="email"
+              />
             </div>
             <div className="form-row">
               <label htmlFor="project-type">Project Type</label>
-              <select id="project-type" name="projectType">
-                <option>AI-Powered Application</option>
-                <option>Full-Stack Web App</option>
-                <option>Backend / Systems Work</option>
-                <option>Dashboard / Data Visualization</option>
-                <option>API Development</option>
-                <option>Other / Consulting</option>
+              <select
+                id="project-type"
+                name="projectType"
+                value={projectType}
+                onChange={(e) => setProjectType(e.target.value)}
+                required
+                disabled={locked}
+              >
+                {PROJECT_TYPES.map((label) => (
+                  <option key={label} value={label}>
+                    {label}
+                  </option>
+                ))}
               </select>
             </div>
             <div className="form-row">
-              <label>Tell me about your project</label>
-              <textarea placeholder="What are you building? What's the timeline and budget?" />
+              <label htmlFor="contact-message">Tell me about your project</label>
+              <textarea
+                id="contact-message"
+                name="message"
+                placeholder="What are you building? What's the timeline and budget?"
+                value={message}
+                onChange={(e) => setMessage(e.target.value)}
+                required
+                disabled={locked}
+              />
             </div>
             <button
+              type="submit"
               className="form-submit"
-              disabled={submitted}
-              onClick={() => setSubmitted(true)}
+              disabled={locked}
             >
-              {submitted ? "Message Sent ✓" : "Send Message →"}
+              {submitted
+                ? "Message Sent ✓"
+                : submitting
+                  ? "Sending…"
+                  : "Send Message →"}
             </button>
-          </div>
+          </form>
 
         </div>
       </div>

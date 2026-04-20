@@ -6,7 +6,8 @@ contact_bp = Blueprint("contact", __name__)
 
 resend.api_key = os.getenv("RESEND_API_KEY")
 
-YOUR_EMAIL = "Devin.mateo@lc.cuny.edu"
+YOUR_EMAIL = "200mshinobi@gmail.com"
+SENDER_EMAIL = os.getenv("RESEND_SENDER_EMAIL", "onboarding@resend.dev")
 
 
 @contact_bp.route("/api/contact", methods=["POST"])
@@ -27,7 +28,7 @@ def contact():
     # ── Send notification email to you ───────────────────────
     try:
         resend.Emails.send({
-            "from":    "portfolio@yourdomain.com",   # replace with your verified Resend sender
+            "from":    SENDER_EMAIL,   # replace with your verified Resend sender
             "to":      YOUR_EMAIL,
             "subject": f"New inquiry: {project_type} from {name}",
             "html":    f"""

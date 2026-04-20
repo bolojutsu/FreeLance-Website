@@ -1,4 +1,3 @@
-from blinker import base
 from flask import Blueprint, request, jsonify, Response, stream_with_context
 from openai import OpenAI
 import os
