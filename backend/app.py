@@ -8,6 +8,7 @@ import os
 
 load_dotenv()
 
+
 def create_app():
     app = Flask(__name__)
     frontend_url = os.getenv("FRONTEND_URL")
