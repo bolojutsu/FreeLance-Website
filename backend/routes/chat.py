@@ -81,19 +81,24 @@ def chat():
 
     # ── Streaming response ────────────────────────────────────
     def generate():
-        stream = client.chat.completions.create(
-            model="llama3.2",     
-            max_tokens=500,
-            stream=True,
-            messages=[
-                {"role": "system", "content": SYSTEM_PROMPT},
-                *trimmed,
-            ],
-        )
-        for chunk in stream:
-            delta = chunk.choices[0].delta.content
-            if delta:
-                yield delta
+        try:
+            stream = client.chat.completions.create(
+                model="llama3.2:latest",
+                max_tokens=500,
+                stream=True,
+                messages=[
+                    {"role": "system", "content": SYSTEM_PROMPT},
+                    *trimmed,
+                ],
+            )
+            for chunk in stream:
+                delta = chunk.choices[0].delta.content
+                if delta is not None:
+                    yield delta
+        except Exception as e:
+            print(f"[chat] streaming error: {e}")
+            yield "\n\n[Assistant unavailable — please try again later.]"
+ 
 
     return Response(
         stream_with_context(generate()),
