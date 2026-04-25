@@ -520,6 +520,62 @@ h1 .line3 {
     margin-top: 14px;
 }
 
+/* ─── PACKAGES ──────────────────────────────────────────────── */
+#packages .packages-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+#packages .package-card {
+    background: var(--card);
+    padding: 30px 28px;
+    transition: background 0.2s, transform 0.2s;
+    border: 1px solid transparent;
+}
+
+#packages .package-card:hover {
+    background: #161c26;
+    transform: translateY(-2px);
+    border-color: rgba(0, 229, 160, 0.3);
+}
+
+#packages .package-name {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+}
+
+#packages .package-price {
+    font-family: 'Syne', sans-serif;
+    font-size: 34px;
+    font-weight: 800;
+    line-height: 1;
+    color: var(--text);
+    margin-bottom: 14px;
+}
+
+#packages .package-desc {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+#packages .standard {
+    border-color: rgba(0, 229, 160, 0.25);
+    box-shadow: inset 0 2px 0 rgba(0, 229, 160, 0.8);
+}
+
+#packages .standard .package-price {
+    color: var(--accent);
+}
+
 /* ─── SKILLS ────────────────────────────────────────────────── */
 .skills-wrapper {
     display: grid;
@@ -785,6 +841,14 @@ footer {
 
     .services-grid {
         grid-template-columns: 1fr;
+    }
+
+    #packages .packages-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #packages .package-card {
+        padding: 24px;
     }
 
     .skills-wrapper {

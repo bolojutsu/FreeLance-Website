@@ -9,6 +9,7 @@ import Process from "./components/Process";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import ChatWidget from "./components/ChatWidget";
+import Packages from "./components/Packages";
 
 const App = () => {
   useScrollReveal();
@@ -29,6 +30,7 @@ const App = () => {
         <Projects />
         <Skills />
         <Process />
+        <Packages/>
         <Contact />
       </main>
       <Footer />

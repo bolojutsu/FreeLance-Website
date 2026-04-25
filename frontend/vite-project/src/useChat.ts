@@ -8,9 +8,9 @@ export interface Message {
 const API_URL = import.meta.env.VITE_API_URL ?? "http://localhost:5000";
 
 export const useChat = () => {
-  const [messages, setMessages]   = useState<Message[]>([]);
+  const [messages, setMessages] = useState<Message[]>([]);
   const [streaming, setStreaming] = useState(false);
-  const [error, setError]         = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
 
   const sendMessage = useCallback(async (userText: string) => {
     const userMessage: Message = { role: "user", content: userText };
