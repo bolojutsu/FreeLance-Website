@@ -823,7 +823,7 @@ footer {
     color: var(--accent);
 }
 
-/* ─── FOOTER ────────────────────────────────────────────────── */
+/* ─── Chatbot widget ────────────────────────────────────────────────── */
 .cw-bubble {
     position: fixed;
     bottom: 28px;
