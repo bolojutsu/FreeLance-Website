@@ -4,7 +4,7 @@ import os
 
 chat_bp = Blueprint("chat", __name__)
 
-client = OpenAI(base_url="http://localhost:11434/v1",  api_key="ollama")
+client = OpenAI(base_url="http://localhost:11434/v1", api_key="ollama")
 
 # ── Portfolio context injected into every conversation ────────────────────────
 # Update this as your experience grows — it's what the AI "knows" about you.
@@ -60,6 +60,9 @@ PROJECTS:
    - Hospital Management System with custom linked list in Java
    - Advanced OOP: inheritance, polymorphism, modularity
 
+5. Space Tourisum Website (Fall 2025)
+    - Created a Template webpage From Frontend Mentor
+    - Skills used: React web components
 CONTACT:
 - Email: Devin.mateo@lc.cuny.edu
 - Phone: (917) 710-7030
@@ -98,10 +101,9 @@ def chat():
         except Exception as e:
             print(f"[chat] streaming error: {e}")
             yield "\n\n[Assistant unavailable — please try again later.]"
- 
 
     return Response(
         stream_with_context(generate()),
         mimetype="text/plain",
-        headers={"X-Accel-Buffering": "no"},   # prevents Nginx from buffering the stream
+        headers={"X-Accel-Buffering": "no"},  # prevents Nginx from buffering the stream
     )
