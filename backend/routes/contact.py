@@ -6,13 +6,19 @@ contact_bp = Blueprint("contact", __name__)
 
 resend.api_key = os.getenv("RESEND_API_KEY")
 
-YOUR_EMAIL = os.getenv("YOUR_EMAIL")
-SENDER_EMAIL = os.getenv("RESEND_SENDER_EMAIL", "onboarding@resend.dev")
-
+# This must be a verified domain in Resend to send auto-responders to clients.
+# e.g., "Devin Mateo <contact@yourdomain.com>"
+SENDER_EMAIL = os.getenv("RESEND_SENDER_EMAIL") 
+YOUR_EMAIL = os.getenv("YOUR_EMAIL") 
 
 @contact_bp.route("/api/contact", methods=["POST"])
 def contact():
     data = request.get_json()
+
+    sender_email = SENDER_EMAIL
+    your_email = YOUR_EMAIL
+    if not sender_email or not your_email:
+        return jsonify({"error": "Email configuration is missing on the server"}), 500
 
     # ── Validate required fields ──────────────────────────────
     required = ["name", "email", "projectType", "message"]
@@ -20,22 +26,23 @@ def contact():
     if missing:
         return jsonify({"error": f"Missing fields: {', '.join(missing)}"}), 400
 
-    name = data["name"]
-    email = data["email"]
+    name = data["name"].strip()
+    client_email = data["email"].strip()
     project_type = data["projectType"]
-    message = data["message"]
+    message = data["message"].strip()
 
-    # ── Send notification email to you ───────────────────────
     try:
+        # ── 1. Send notification email to YOU ───────────────────────
         resend.Emails.send(
             {
-                "from": SENDER_EMAIL,  # replace with your verified Resend sender
-                "to": YOUR_EMAIL,
+                "from": sender_email,
+                "to": your_email,
                 "subject": f"New inquiry: {project_type} from {name}",
+                "reply_to": client_email, # <--- Lets you reply directly from your inbox
                 "html": f"""
                 <h2>New Portfolio Inquiry</h2>
                 <p><strong>Name:</strong> {name}</p>
-                <p><strong>Email:</strong> {email}</p>
+                <p><strong>Email:</strong> {client_email}</p>
                 <p><strong>Project Type:</strong> {project_type}</p>
                 <hr />
                 <p><strong>Message:</strong></p>
@@ -44,16 +51,18 @@ def contact():
             }
         )
 
-        # ── Send confirmation email to the client ─────────────
+        # ── 2. Send confirmation auto-responder to the CLIENT ─────────────
+        # NOTE: This will throw an error if SENDER_EMAIL is not a verified domain.
         resend.Emails.send(
             {
-                "from": "portfolio@yourdomain.com",
-                "to": email,
+                "from": sender_email,
+                "to": client_email,
                 "subject": "Got your message - Devin Mateo",
+                "reply_to": your_email, # <--- Lets the client reply directly to you
                 "html": f"""
                 <h2>Hey {name}, thanks for reaching out!</h2>
                 <p>I received your message about <strong>{project_type}</strong>
-                   and will get back to you within 24-48 hours.</p>
+                   and will get back to you shortly.</p>
                 <br />
                 <p>— Devin</p>
             """,
@@ -62,31 +71,7 @@ def contact():
 
         return jsonify({"message": "Email sent successfully"}), 200
 
-        # ── Receiving emails from different domains ─────────────
-
     except Exception as e:
         print(f"[contact] email error: {e}")
-        return jsonify({"error": "Failed to send email"}), 500
-
-
-@contact_bp.route("/api/inbound", methods=["POST"])
-def inbound():
-    data = request.get_json()
-    if data.get("type") == "email.received":
-        email_payload = data.get("data", {})
-        email_id = email_payload.get("id")
-        to_addresses = email_payload.get("to", [])
-
-        for recipient in to_addresses:  # fixed typo
-            if "@your-first-domain.com" in recipient:
-                pass  # handle domain 1
-            elif "@your-second-domain.com" in recipient:
-                pass  # handle domain 2
-
-        try:
-            full_email = resend.Emails.get(email_id=email_id)
-            print(f"Received email: {full_email.get('subject')}")
-        except Exception as e:
-            print(f"Error retrieving inbound email: {e}")
-
-    return jsonify({"status": "received"}), 200
+        # Returning the actual error string is highly useful here for debugging Resend domain blocks.
+        return jsonify({"error": f"Failed to send email: {str(e)}"}), 500

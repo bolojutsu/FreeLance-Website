@@ -45,15 +45,21 @@ const projects: Project[] = [
     href: "https://github.com/bolojutsu/Hospital-Management-System"
   },
   {
-    period: "Fall 2025",
-    category: "Web-Design",
-    name: "Space Tourisum Website",
-    description: "",
-    tech: ["Vite/React", "Vercel", "CSS"],
-    href: "https://space-tourism-website-chi-nine.vercel.app/"
+    period: "May 2026",
+    category: "software Architecure",
+    name: "Polymarket BTC 5-min Trading bot",
+    description: "Built a two-layer trading bot that streams live market data via web sockets in Python and executes trades through an async Rust engine, communicating over gRPC to keep latency low between the decision and execution layer.",
+    tech: ["Python", "Rust", "gRPC", "protocal Buffers", "SQlite"],
+    href: "https://github.com/bolojutsu/Polymarket-Bot",
   },
-
-
+  {
+    period: "May 2026 - present",
+    category: "Full-Stack Web Development",
+    name: "Longevity Code",
+    description: "Built and deployed a responsive web Application for Longevity Code using TypeScript and React, delivering a polished client-facing experience across devices. ",
+    tech: ["TypeScript", "React", "Python", "Stripe", "Vercel"],
+    href: "https://castillo-longevity-code.vercel.app/",
+  },
 ];
 
 const Projects = () => {

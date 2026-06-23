@@ -6,15 +6,15 @@ interface SkillGroup {
 const skillGroups: SkillGroup[] = [
   {
     title: "Languages",
-    pills: ["Python", "Rust", "Java", "JavaScript", "HTML", "CSS"],
+    pills: ["Python", "Rust", "Java", "JavaScript", "HTML", "CSS", "TypeScript"],
   },
   {
     title: "Frameworks & Libraries",
-    pills: ["React", "Flask", "gRPC", "REST APIs", "WebSockets"],
+    pills: ["React", "Flask", "gRPC", "REST APIs", "WebSockets", "Axum", "Stripe"],
   },
   {
     title: "Dev Tools & Platforms",
-    pills: ["VS Code", "Cursor", "Eclipse", "Git / GitHub", "Vercel"],
+    pills: ["VS Code", "Cursor", "Eclipse", "Git / GitHub", "Vercel", "SQLite", "Protocol Buffers"],
   },
   {
     title: "Specializations",
